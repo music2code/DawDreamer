@@ -238,6 +238,12 @@ class PluginProcessorWrapper : public PluginProcessor
 
     nb::list getPluginParametersDescription();
 
+    // Native program switching (delegates to JUCE AudioPluginInstance)
+    int wrapperGetNumPrograms();
+    int wrapperGetCurrentProgram();
+    void wrapperSetCurrentProgram(int index);
+    std::string wrapperGetProgramName(int index);
+
     // Expose pickle methods from base class
     nb::dict getPickleState() { return PluginProcessor::getPickleState(); }
     void setPickleState(nb::dict state) { PluginProcessor::setPickleState(state); }
