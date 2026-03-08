@@ -392,6 +392,15 @@ Note that note-ons and note-offs are counted separately.")
              arg("start_time"), arg("duration"), kw_only(), arg("beats") = false,
              add_midi_description)
         .def("save_midi", &PluginProcessorWrapper::saveMIDI, arg("filepath"), save_midi_description)
+        .def("get_num_programs", &PluginProcessorWrapper::wrapperGetNumPrograms,
+             "Get the number of programs/presets built into the plugin.")
+        .def("get_current_program", &PluginProcessorWrapper::wrapperGetCurrentProgram,
+             "Get the index of the currently active program.")
+        .def("set_current_program", &PluginProcessorWrapper::wrapperSetCurrentProgram, arg("index"),
+             "Set the currently active program by index. This uses the plugin's native "
+             "program switching API, not MIDI program change messages.")
+        .def("get_program_name", &PluginProcessorWrapper::wrapperGetProgramName, arg("index"),
+             "Get the name of a program by index.")
         .def("__getstate__", &PluginProcessorWrapper::getPickleState)
         .def("__setstate__", &PluginProcessorWrapper::setPickleState)
         .doc() =

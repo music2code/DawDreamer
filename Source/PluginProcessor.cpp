@@ -1054,3 +1054,47 @@ nb::list PluginProcessorWrapper::getPluginParametersDescription()
 
     return myList;
 }
+
+int PluginProcessorWrapper::wrapperGetNumPrograms()
+{
+    THROW_ERROR_IF_NO_PLUGIN
+    return myPlugin->getNumPrograms();
+}
+
+int PluginProcessorWrapper::wrapperGetCurrentProgram()
+{
+    THROW_ERROR_IF_NO_PLUGIN
+    return myPlugin->getCurrentProgram();
+}
+
+void PluginProcessorWrapper::wrapperSetCurrentProgram(int index)
+{
+    THROW_ERROR_IF_NO_PLUGIN
+    if (index < 0 || index >= myPlugin->getNumPrograms())
+    {
+        throw std::runtime_error("Program index out of range: " +
+                                 std::to_string(index) + ". Valid range: 0-" +
+                                 std::to_string(myPlugin->getNumPrograms() - 1));
+    }
+    myPlugin->setCurrentProgram(index);
+
+    // Sync parameter values after program change
+    int i = 0;
+    for (auto* parameter : myPlugin->getParameters())
+    {
+        ProcessorBase::setAutomationValByIndex(i, parameter->getValue());
+        i++;
+    }
+}
+
+std::string PluginProcessorWrapper::wrapperGetProgramName(int index)
+{
+    THROW_ERROR_IF_NO_PLUGIN
+    if (index < 0 || index >= myPlugin->getNumPrograms())
+    {
+        throw std::runtime_error("Program index out of range: " +
+                                 std::to_string(index) + ". Valid range: 0-" +
+                                 std::to_string(myPlugin->getNumPrograms() - 1));
+    }
+    return myPlugin->getProgramName(index).toStdString();
+}
